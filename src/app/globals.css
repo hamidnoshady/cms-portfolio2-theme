@@ -57,40 +57,42 @@
 
 /* ============================================================ Base */
 
-html,
-body {
-  height: 100%;
-}
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 17px;
-  letter-spacing: -0.02em;
-  -webkit-font-smoothing: antialiased;
-  overscroll-behavior: none;
-}
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 17px;
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
 
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
 
-img {
-  user-select: none;
-  -webkit-user-drag: none;
-  display: block;
-}
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+    display: block;
+  }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
 }
 
 @media (pointer: fine) {

@@ -56,6 +56,7 @@ export function ExperienceRoot({
   initialView: View;
 }) {
   const [view, setView] = useState<View>(initialView);
+  const viewRef = useRef<View>(initialView);
   const [loaded, setLoaded] = useState(false);
   const [dimmed, setDimmed] = useState(false);
   const returnViewRef = useRef<View>(
@@ -70,7 +71,15 @@ export function ExperienceRoot({
   );
 
   useEffect(() => {
-    const onPop = () => setView(pathToView(window.location.pathname));
+    viewRef.current = view;
+  }, [view]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const next = pathToView(window.location.pathname);
+      viewRef.current = next;
+      setView(next);
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -106,26 +115,25 @@ export function ExperienceRoot({
 
   const nav = useCallback(
     (next: View) => {
-      setView(current => {
-        if (next.name !== "case") returnViewRef.current = next;
-        const nextPath = viewToPath(next);
-        const currentPath = viewToPath(current);
-        if (nextPath !== currentPath && "pushState" in window.history) {
-          window.history.pushState(null, "", nextPath);
-          document.title = titleFor(next);
-        }
-        return next;
-      });
+      const current = viewRef.current;
+      if (next.name !== "case") returnViewRef.current = next;
+      viewRef.current = next;
+      setView(next);
+      const nextPath = viewToPath(next);
+      const currentPath = viewToPath(current);
+      if (nextPath !== currentPath && "pushState" in window.history) {
+        window.history.pushState(null, "", nextPath);
+        document.title = titleFor(next);
+      }
     },
     [titleFor],
   );
 
   const openCase = useCallback(
     (slug: string) => {
-      setView(current => {
-        if (current.name !== "case") returnViewRef.current = current;
-        return current;
-      });
+      if (viewRef.current.name !== "case") {
+        returnViewRef.current = viewRef.current;
+      }
       setMountedProject({ slug, isExiting: false });
       nav({ name: "case", slug });
     },
